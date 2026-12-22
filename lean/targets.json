@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "6767a5027dd4c88193b5225a752fc84078c6fbdbb82a31283249505a10651e38",
-      "source": {
-        "revision": "4de6462dcff57ce24d0348e40747e7f36456680d",
-        "path": "README.md",
-        "sha256": "4d2f93a6261860922bb8b5bdfbdd72909f088ea8034ed9f8059fe40d028d5038",
-        "authors": [
-          "Laszlo Csirmaz",
-          "Elod P. Csirmaz"
-        ],
-        "locator": "Page 25, Section 8, opening paragraph, second sentence, upper bounds on the Ingleton score of the even necklace distributions from the family of Sections 8.1 and 8.2",
-        "prior_credit": "Laszlo Csirmaz and Elod P. Csirmaz define the family in Section 8.1 of the selected edition, compute its entropies in formulas (17) to (20), and obtain its Ingleton value in formulas (21) and (22) of Section 8.2, which give the upper bounds on the Ingleton score announced in the opening paragraph of Section 8."
-      },
       "reading": {
         "en": {
           "statement": "Let $k\\ge 2$ and $n=2k$, and let $p_0,\\dots,p_{k-1}\\ge 0$ with $\\sum_{j<k}p_j=\\frac{1}{2n}$. Put $\\delta_{2i}=i$ and $\\delta_{2i+1}=-(i+1)$. For every residue $a$ modulo $n$ and every $j<k$, let $(a,b,c,d)$ take the value $(a,\\,a,\\,a+\\delta_j,\\,a-\\delta_j)$ and the value $(a,\\,a+1,\\,a-\\delta_j,\\,a+1+\\delta_j)$, computed modulo $n$, with probability $p_j$ each. Then $(a,b)$ has the $n$-necklace distribution, and with $x_j=2np_j$ for $j<k$, $x_k=0$ and $J(x)=-x\\log x$, the Ingleton value is $\\square(abcd)=-3\\sum_{i<k}J(x_i)+2\\sum_{i<k}J(x_i+x_{i+1})+J(x_0+x_0)-J(2)$.",
@@ -36,7 +23,44 @@
           "title": "偶数项链分布辅助变量族的 Ingleton 值",
           "value": "证明将核验该版本中偶数项链分布 Ingleton 得分的全部上界背后的计算，其中包括该版本猜想为八珠项链分布 Ingleton 得分的值，即五分之四的对数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Zero weights are allowed, and negMulLog vanishes at zero as the convention of Section 2 requires. With half size two each sum in formula (22) has two terms. Odd and even half sizes follow different lines of formulas (19) and (20), and both are covered by the same target.",
+        "correspondence": {
+          "conclusion": "The family law is a nonnegative law whose marginal on the first two coordinates is the necklace law, and its Ingleton value equals formula (22) at the weights multiplied by twice the necklace size, with the weight after the last one taken as zero.",
+          "correspondence": "The finite type of residues modulo twice the half size carries all four coordinates, as in Section 8.1. The disjunction in familyLaw is the pair of bullet rules, and the offsets of familyOffset reproduce the probabilities with even and odd index there; offsets of different indices are distinct modulo the size, so each quadruple receives at most one weight. The first conjunct says that the family is a joint law of two auxiliary variables with the necklace distribution, and the second is formula (22) at the weights scaled by twice the size, the scaling of Section 8.2. Since Section 2.4 defines the Ingleton score as the infimum of the Ingleton expression over all such joint laws, the two conjuncts give the upper bounds announced in the opening paragraph.",
+          "definitions": "entropyOfMap gives the Shannon entropy in natural logarithm units of the image of a law on a finite type under a map, summing negMulLog over the masses of the fibres. mutualInfoOf and condMutualInfoOf express mutual information and conditional mutual information through these entropies, and ingletonValue is the Ingleton expression (2) for the four coordinates of a law on a product of four finite types. necklaceLaw gives mass one over twice the size to each pair of residues whose second entry equals the first or its successor modulo the size. IsExtensionOf says that a law on quadruples is nonnegative and has a given law as its marginal on the first two coordinates. familyOffset lists the offsets zero, minus one, one, minus two, two and so on; familyLaw gives each weight to the two quadruples of the Section 8.1 rules with the offset of its index, for every first coordinate; extendWeights extends the weights by zero, and familyObjective is formula (22).",
+          "hypotheses": "The half size is at least two, the necklace size is twice the half size, and the weights are nonnegative real numbers whose sum is one over twice the necklace size.",
+          "reviewer": "site-review-5ldPUOXyi3btfDwSbJnengQHF4k_i2-CEPMZOfenbIQ",
+          "scope": "Every necklace size that is even and at least four, and every nonnegative weight vector whose entries sum to one over twice the size, as in Section 8.1 of the edition.",
+          "source_statement": "Page 25, Section 8, opening paragraph, second sentence, upper bounds on the Ingleton score of the even necklace distributions from the family of Sections 8.1 and 8.2: the resulting upper bounds on the Ingleton score of these distributions"
+        },
+        "dependencies": "Mathlib with file-scope definitions entropyOfMap, mutualInfoOf, condMutualInfoOf, ingletonValue, necklaceLaw, IsExtensionOf, familyOffset, familyLaw, extendWeights and familyObjective, written out in the target file.",
+        "domains": "The half size is a natural number from two on, the weights are real numbers indexed by the residues below the half size, and all four coordinates range over the residues modulo the size.",
+        "evidence": {
+          "audit_sha256": "a159bb71abe85fb7dabfbec31f55113fcd9d08e4cfba7153d785e33181dbdf8a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "04757f86611e74b73f557b2b37c1a858bfe7b3f3cefd9b78e2d114612565b21d"
+        },
+        "nonvacuity": "The hypotheses are satisfiable, for example by equal weights, and the conclusion is a nontrivial identity: formula (22) depends on the weights, and for the necklace on eight beads with weights one tenth and one fortieth it gives the logarithm of four fifths, a negative value.",
+        "preparer": "site-publication-4de6462dcff57ce24d0348e40747e7f36456680d",
+        "reviewer": "site-review-5ldPUOXyi3btfDwSbJnengQHF4k_i2-CEPMZOfenbIQ",
+        "source_sha256": "4d2f93a6261860922bb8b5bdfbdd72909f088ea8034ed9f8059fe40d028d5038",
+        "target_digest": "6767a5027dd4c88193b5225a752fc84078c6fbdbb82a31283249505a10651e38"
+      },
+      "source": {
+        "authors": [
+          "Laszlo Csirmaz",
+          "Elod P. Csirmaz"
+        ],
+        "locator": "Page 25, Section 8, opening paragraph, second sentence, upper bounds on the Ingleton score of the even necklace distributions from the family of Sections 8.1 and 8.2",
+        "path": "README.md",
+        "prior_credit": "Laszlo Csirmaz and Elod P. Csirmaz define the family in Section 8.1 of the selected edition, compute its entropies in formulas (17) to (20), and obtain its Ingleton value in formulas (21) and (22) of Section 8.2, which give the upper bounds on the Ingleton score announced in the opening paragraph of Section 8.",
+        "revision": "4de6462dcff57ce24d0348e40747e7f36456680d",
+        "sha256": "4d2f93a6261860922bb8b5bdfbdd72909f088ea8034ed9f8059fe40d028d5038"
+      },
+      "state": "ready",
+      "target_digest": "6767a5027dd4c88193b5225a752fc84078c6fbdbb82a31283249505a10651e38"
     }
   }
 }

@@ -9,5 +9,34 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261222-190447-7F53-EvenNecklaceAuxiliaryFamilyIngletonValue",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "6767a5027dd4c88193b5225a752fc84078c6fbdbb82a31283249505a10651e38",
+      "source": {
+        "revision": "4de6462dcff57ce24d0348e40747e7f36456680d",
+        "path": "README.md",
+        "sha256": "4d2f93a6261860922bb8b5bdfbdd72909f088ea8034ed9f8059fe40d028d5038",
+        "authors": [
+          "Laszlo Csirmaz",
+          "Elod P. Csirmaz"
+        ],
+        "locator": "Page 25, Section 8, opening paragraph, second sentence, upper bounds on the Ingleton score of the even necklace distributions from the family of Sections 8.1 and 8.2",
+        "prior_credit": "Laszlo Csirmaz and Elod P. Csirmaz define the family in Section 8.1 of the selected edition, compute its entropies in formulas (17) to (20), and obtain its Ingleton value in formulas (21) and (22) of Section 8.2, which give the upper bounds on the Ingleton score announced in the opening paragraph of Section 8."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $k\\ge 2$ and $n=2k$, and let $p_0,\\dots,p_{k-1}\\ge 0$ with $\\sum_{j<k}p_j=\\frac{1}{2n}$. Put $\\delta_{2i}=i$ and $\\delta_{2i+1}=-(i+1)$. For every residue $a$ modulo $n$ and every $j<k$, let $(a,b,c,d)$ take the value $(a,\\,a,\\,a+\\delta_j,\\,a-\\delta_j)$ and the value $(a,\\,a+1,\\,a-\\delta_j,\\,a+1+\\delta_j)$, computed modulo $n$, with probability $p_j$ each. Then $(a,b)$ has the $n$-necklace distribution, and with $x_j=2np_j$ for $j<k$, $x_k=0$ and $J(x)=-x\\log x$, the Ingleton value is $\\square(abcd)=-3\\sum_{i<k}J(x_i)+2\\sum_{i<k}J(x_i+x_{i+1})+J(x_0+x_0)-J(2)$.",
+          "title": "Ingleton value of the auxiliary family for the even necklace distributions",
+          "value": "A proof checks the computation behind every upper bound on the Ingleton score of the even necklace distributions in the edition, including the value the logarithm of four fifths that the edition conjectures to be the score of the necklace on eight beads."
+        },
+        "zh": {
+          "statement": "设 $k\\ge 2$，$n=2k$，并设 $p_0,\\dots,p_{k-1}\\ge 0$ 满足 $\\sum_{j<k}p_j=\\frac{1}{2n}$。令 $\\delta_{2i}=i$，$\\delta_{2i+1}=-(i+1)$。对模 $n$ 的每个剩余 $a$ 与每个 $j<k$，令 $(a,b,c,d)$ 分别以概率 $p_j$ 取值 $(a,\\,a,\\,a+\\delta_j,\\,a-\\delta_j)$ 与 $(a,\\,a+1,\\,a-\\delta_j,\\,a+1+\\delta_j)$（均按模 $n$ 计算）。则 $(a,b)$ 服从 $n$-项链分布，并且记 $x_j=2np_j$（$j<k$）、$x_k=0$、$J(x)=-x\\log x$，其 Ingleton 值为 $\\square(abcd)=-3\\sum_{i<k}J(x_i)+2\\sum_{i<k}J(x_i+x_{i+1})+J(x_0+x_0)-J(2)$。",
+          "title": "偶数项链分布辅助变量族的 Ingleton 值",
+          "value": "证明将核验该版本中偶数项链分布 Ingleton 得分的全部上界背后的计算，其中包括该版本猜想为八珠项链分布 Ingleton 得分的值，即五分之四的对数。"
+        }
+      }
+    }
+  }
 }

@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "the resulting upper bounds on the Ingleton score of these distributions",
+      "id": "source-claim",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 2 ≤ k → ∀ p : Fin k → ℝ, (∀ j, 0 ≤ p j) →\n    ∑ j, p j = 1 / (2 * ((2 * k : ℕ) : ℝ)) →\n      IsExtensionOf (necklaceLaw (2 * k)) (familyLaw k p) ∧\n        ingletonValue (familyLaw k p) =\n          familyObjective k (fun j => 2 * ((2 * k : ℕ) : ℝ) * p j)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-4de6462dcff57ce24d0348e40747e7f36456680d",
+  "reading": {
+    "en": {
+      "contribution": "Lean statement for every half necklace size from two on and every nonnegative weight vector with the prescribed sum, stating that the family law has the necklace law as its marginal on the first two coordinates and that its Ingleton value, computed from Shannon entropies in natural logarithm units, equals formula (22).",
+      "credit": "Laszlo Csirmaz and Elod P. Csirmaz define the family in Section 8.1 of the selected edition, compute its entropies in formulas (17) to (20), and obtain its Ingleton value in formulas (21) and (22) of Section 8.2, which give the upper bounds on the Ingleton score announced in the opening paragraph of Section 8.",
+      "motivation": "A proof checks the computation behind every upper bound on the Ingleton score of the even necklace distributions in the edition, including the value the logarithm of four fifths that the edition conjectures to be the score of the necklace on eight beads.",
+      "statement": "Let $k\\ge 2$ and $n=2k$, and let $p_0,\\dots,p_{k-1}\\ge 0$ with $\\sum_{j<k}p_j=\\frac{1}{2n}$. Put $\\delta_{2i}=i$ and $\\delta_{2i+1}=-(i+1)$. For every residue $a$ modulo $n$ and every $j<k$, let $(a,b,c,d)$ take the value $(a,\\,a,\\,a+\\delta_j,\\,a-\\delta_j)$ and the value $(a,\\,a+1,\\,a-\\delta_j,\\,a+1+\\delta_j)$, computed modulo $n$, with probability $p_j$ each. Then $(a,b)$ has the $n$-necklace distribution, and with $x_j=2np_j$ for $j<k$, $x_k=0$ and $J(x)=-x\\log x$, the Ingleton value is $\\square(abcd)=-3\\sum_{i<k}J(x_i)+2\\sum_{i<k}J(x_i+x_{i+1})+J(x_0+x_0)-J(2)$.",
+      "title": "Ingleton value of the auxiliary family for the even necklace distributions"
+    },
+    "zh": {
+      "contribution": "Lean 陈述对从二起的每个半项链长度以及每个和为规定值的非负权重向量量化，断言该族的分布在前两个坐标上的边缘分布是项链分布，并且由自然对数单位的香农熵算出的 Ingleton 值等于公式 (22)。",
+      "credit": "Laszlo Csirmaz 与 Elod P. Csirmaz 在所选版本第 8.1 节定义了该族，在公式 (17) 至 (20) 中计算了它的各个熵，并在第 8.2 节公式 (21) 与 (22) 中得到其 Ingleton 值，由此给出第 8 节开头一段所宣布的 Ingleton 得分上界。",
+      "motivation": "证明将核验该版本中偶数项链分布 Ingleton 得分的全部上界背后的计算，其中包括该版本猜想为八珠项链分布 Ingleton 得分的值，即五分之四的对数。",
+      "statement": "设 $k\\ge 2$，$n=2k$，并设 $p_0,\\dots,p_{k-1}\\ge 0$ 满足 $\\sum_{j<k}p_j=\\frac{1}{2n}$。令 $\\delta_{2i}=i$，$\\delta_{2i+1}=-(i+1)$。对模 $n$ 的每个剩余 $a$ 与每个 $j<k$，令 $(a,b,c,d)$ 分别以概率 $p_j$ 取值 $(a,\\,a,\\,a+\\delta_j,\\,a-\\delta_j)$ 与 $(a,\\,a+1,\\,a-\\delta_j,\\,a+1+\\delta_j)$（均按模 $n$ 计算）。则 $(a,b)$ 服从 $n$-项链分布，并且记 $x_j=2np_j$（$j<k$）、$x_k=0$、$J(x)=-x\\log x$，其 Ingleton 值为 $\\square(abcd)=-3\\sum_{i<k}J(x_i)+2\\sum_{i<k}J(x_i+x_{i+1})+J(x_0+x_0)-J(2)$。",
+      "title": "偶数项链分布辅助变量族的 Ingleton 值"
+    }
+  },
+  "repository": "lean4human/L4H-20261222-190447-7F53-EvenNecklaceAuxiliaryFamilyIngletonValue",
+  "review_scope": {
+    "boundary_cases": "Zero weights are allowed, and negMulLog vanishes at zero as the convention of Section 2 requires. With half size two each sum in formula (22) has two terms. Odd and even half sizes follow different lines of formulas (19) and (20), and both are covered by the same target.",
+    "correspondence": {
+      "conclusion": "The family law is a nonnegative law whose marginal on the first two coordinates is the necklace law, and its Ingleton value equals formula (22) at the weights multiplied by twice the necklace size, with the weight after the last one taken as zero.",
+      "correspondence": "The finite type of residues modulo twice the half size carries all four coordinates, as in Section 8.1. The disjunction in familyLaw is the pair of bullet rules, and the offsets of familyOffset reproduce the probabilities with even and odd index there; offsets of different indices are distinct modulo the size, so each quadruple receives at most one weight. The first conjunct says that the family is a joint law of two auxiliary variables with the necklace distribution, and the second is formula (22) at the weights scaled by twice the size, the scaling of Section 8.2. Since Section 2.4 defines the Ingleton score as the infimum of the Ingleton expression over all such joint laws, the two conjuncts give the upper bounds announced in the opening paragraph.",
+      "definitions": "entropyOfMap gives the Shannon entropy in natural logarithm units of the image of a law on a finite type under a map, summing negMulLog over the masses of the fibres. mutualInfoOf and condMutualInfoOf express mutual information and conditional mutual information through these entropies, and ingletonValue is the Ingleton expression (2) for the four coordinates of a law on a product of four finite types. necklaceLaw gives mass one over twice the size to each pair of residues whose second entry equals the first or its successor modulo the size. IsExtensionOf says that a law on quadruples is nonnegative and has a given law as its marginal on the first two coordinates. familyOffset lists the offsets zero, minus one, one, minus two, two and so on; familyLaw gives each weight to the two quadruples of the Section 8.1 rules with the offset of its index, for every first coordinate; extendWeights extends the weights by zero, and familyObjective is formula (22).",
+      "hypotheses": "The half size is at least two, the necklace size is twice the half size, and the weights are nonnegative real numbers whose sum is one over twice the necklace size.",
+      "reviewer": "site-review-5ldPUOXyi3btfDwSbJnengQHF4k_i2-CEPMZOfenbIQ",
+      "scope": "Every necklace size that is even and at least four, and every nonnegative weight vector whose entries sum to one over twice the size, as in Section 8.1 of the edition.",
+      "source_statement": "Page 25, Section 8, opening paragraph, second sentence, upper bounds on the Ingleton score of the even necklace distributions from the family of Sections 8.1 and 8.2: the resulting upper bounds on the Ingleton score of these distributions"
+    },
+    "dependencies": "Mathlib with file-scope definitions entropyOfMap, mutualInfoOf, condMutualInfoOf, ingletonValue, necklaceLaw, IsExtensionOf, familyOffset, familyLaw, extendWeights and familyObjective, written out in the target file.",
+    "domains": "The half size is a natural number from two on, the weights are real numbers indexed by the residues below the half size, and all four coordinates range over the residues modulo the size.",
+    "nonvacuity": "The hypotheses are satisfiable, for example by equal weights, and the conclusion is a nontrivial identity: formula (22) depends on the weights, and for the necklace on eight beads with weights one tenth and one fortieth it gives the logarithm of four fifths, a negative value.",
+    "preparer": "site-publication-4de6462dcff57ce24d0348e40747e7f36456680d",
+    "reviewer": "site-review-5ldPUOXyi3btfDwSbJnengQHF4k_i2-CEPMZOfenbIQ",
+    "source_sha256": "4d2f93a6261860922bb8b5bdfbdd72909f088ea8034ed9f8059fe40d028d5038",
+    "target_digest": "6767a5027dd4c88193b5225a752fc84078c6fbdbb82a31283249505a10651e38"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Laszlo Csirmaz",
+      "Elod P. Csirmaz"
+    ],
+    "locator": "Page 25, Section 8, opening paragraph, second sentence, upper bounds on the Ingleton score of the even necklace distributions from the family of Sections 8.1 and 8.2",
+    "path": "README.md",
+    "prior_credit": "Laszlo Csirmaz and Elod P. Csirmaz define the family in Section 8.1 of the selected edition, compute its entropies in formulas (17) to (20), and obtain its Ingleton value in formulas (21) and (22) of Section 8.2, which give the upper bounds on the Ingleton score announced in the opening paragraph of Section 8.",
+    "revision": "4de6462dcff57ce24d0348e40747e7f36456680d",
+    "sha256": "4d2f93a6261860922bb8b5bdfbdd72909f088ea8034ed9f8059fe40d028d5038"
+  },
+  "source_digest": "4d2f93a6261860922bb8b5bdfbdd72909f088ea8034ed9f8059fe40d028d5038",
+  "sources": {
+    "README.md": {
+      "sha256": "4d2f93a6261860922bb8b5bdfbdd72909f088ea8034ed9f8059fe40d028d5038"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Shannon entropy in nats of the image of a finite mass function `p` on `Ω` under a map `f`:\nthe sum over the values `y` of `negMulLog` of the total mass of the fibre of `y`, so that\n`negMulLog 0 = 0` as in the convention of Section 2 of the edition. -/\nnoncomputable def entropyOfMap {Ω β : Type} [Fintype Ω] [Fintype β] [DecidableEq β]\n    (p : Ω → ℝ) (f : Ω → β) : ℝ :=\n  ∑ y : β, Real.negMulLog (∑ ω ∈ Finset.univ.filter (fun ω => f ω = y), p ω)\n\n/-- The `n`-necklace law of Section 3 and Section 8 of the edition: the pair `(a, b)` takes values\nin `Fin n`, with mass `1 / (2 n)` when `b = a` or `b = a + 1` modulo `n`, and mass zero otherwise. -/\nnoncomputable def necklaceLaw (n : ℕ) (x : Fin n × Fin n) : ℝ :=\n  if x.2.val = x.1.val ∨ x.2.val = (x.1.val + 1) % n then 1 / (2 * (n : ℝ)) else 0\n\n/-- Mutual information `I(f, g) = H(f) + H(g) - H(f g)` in nats under the mass function `p`. -/\nnoncomputable def mutualInfoOf {Ω β γ : Type} [Fintype Ω] [Fintype β] [DecidableEq β]\n    [Fintype γ] [DecidableEq γ] (p : Ω → ℝ) (f : Ω → β) (g : Ω → γ) : ℝ :=\n  entropyOfMap p f + entropyOfMap p g - entropyOfMap p (fun ω => (f ω, g ω))\n\n/-- Conditional mutual information `I(f, g | h) = H(f h) + H(g h) - H(f g h) - H(h)` in nats. -/\nnoncomputable def condMutualInfoOf {Ω β γ δ : Type} [Fintype Ω] [Fintype β] [DecidableEq β]\n    [Fintype γ] [DecidableEq γ] [Fintype δ] [DecidableEq δ]\n    (p : Ω → ℝ) (f : Ω → β) (g : Ω → γ) (h : Ω → δ) : ℝ :=\n  entropyOfMap p (fun ω => (f ω, h ω)) + entropyOfMap p (fun ω => (g ω, h ω))\n    - entropyOfMap p (fun ω => (f ω, g ω, h ω)) - entropyOfMap p h\n\n/-- The Ingleton expression (2) of the edition for a joint mass function of `(a, b, c, d)`:\n`- I(a, b) + I(a, b | c) + I(a, b | d) + I(c, d)`, in nats. -/\nnoncomputable def ingletonValue {A B C D : Type} [Fintype A] [DecidableEq A] [Fintype B]\n    [DecidableEq B] [Fintype C] [DecidableEq C] [Fintype D] [DecidableEq D]\n    (p : A × B × C × D → ℝ) : ℝ :=\n  - mutualInfoOf p (fun ω => ω.1) (fun ω => ω.2.1)\n    + condMutualInfoOf p (fun ω => ω.1) (fun ω => ω.2.1) (fun ω => ω.2.2.1)\n    + condMutualInfoOf p (fun ω => ω.1) (fun ω => ω.2.1) (fun ω => ω.2.2.2)\n    + mutualInfoOf p (fun ω => ω.2.2.1) (fun ω => ω.2.2.2)\n\n/-- `p` is a joint mass function of `(a, b, c, d)` on finite alphabets whose marginal law of\n`(a, b)` is `q`: all masses are nonnegative and summing over `c` and `d` gives `q`. -/\ndef IsExtensionOf {A B C D : Type} [Fintype C] [Fintype D]\n    (q : A × B → ℝ) (p : A × B × C × D → ℝ) : Prop :=\n  (∀ ω, 0 ≤ p ω) ∧ ∀ a b, ∑ c : C, ∑ d : D, p (a, b, c, d) = q (a, b)\n\n/-- Offset of the option of index `j` in the case `a = b` of Section 8.1 of the edition:\noption `2 i` moves `c` to `a + i` and option `2 i + 1` moves `c` to `a - 1 - i`, giving the\noffsets `0, -1, 1, -2, 2, ...`. -/\ndef familyOffset (j : ℕ) : ℤ :=\n  if j % 2 = 0 then ((j / 2 : ℕ) : ℤ) else -(((j + 1) / 2 : ℕ) : ℤ)\n\n/-- The joint mass function of `(a, b, c, d)` of Section 8.1 of the edition for the `n`-necklace\nwith `n = 2 k`, all four variables taking values in `Fin n`, with weights `p 0, ..., p (k - 1)`.\nWhen `b = a` the option of index `j` is `(c, d) = (a + e, b - e)` with `e = familyOffset j`, and\nwhen `b = a + 1` modulo `n` it is `(c, d) = (a - e, b + e)`; that option has mass `p j`. -/\nnoncomputable def familyLaw (k : ℕ) (p : Fin k → ℝ)\n    (ω : Fin (2 * k) × Fin (2 * k) × Fin (2 * k) × Fin (2 * k)) : ℝ :=\n  ∑ j : Fin k,\n    if (ω.2.1.val = ω.1.val ∧\n          (ω.2.2.1.val : ℤ) = ((ω.1.val : ℤ) + familyOffset j) % ((2 * k : ℕ) : ℤ) ∧\n          (ω.2.2.2.val : ℤ) = ((ω.2.1.val : ℤ) - familyOffset j) % ((2 * k : ℕ) : ℤ)) ∨\n        (ω.2.1.val = (ω.1.val + 1) % (2 * k) ∧\n          (ω.2.2.1.val : ℤ) = ((ω.1.val : ℤ) - familyOffset j) % ((2 * k : ℕ) : ℤ) ∧\n          (ω.2.2.2.val : ℤ) = ((ω.2.1.val : ℤ) + familyOffset j) % ((2 * k : ℕ) : ℤ))\n    then p j else 0\n\n/-- The weights `x 0, ..., x (k - 1)` extended by zero to all indices, so that `x k = 0` as in\nSection 8.2 of the edition. -/\ndef extendWeights (k : ℕ) (x : Fin k → ℝ) (i : ℕ) : ℝ :=\n  if h : i < k then x ⟨i, h⟩ else 0\n\n/-- Formula (22) of the edition for weights `x 0, ..., x (k - 1)` with the convention `x k = 0`:\n`- 3 Σ_{i<k} J(x_i) + 2 Σ_{i<k} J(x_i + x_{i+1}) + J(x_0 + x_0) - J(2)` where `J = negMulLog`. -/\nnoncomputable def familyObjective (k : ℕ) (x : Fin k → ℝ) : ℝ :=\n  -3 * ∑ i ∈ Finset.range k, Real.negMulLog (extendWeights k x i)\n    + 2 * ∑ i ∈ Finset.range k,\n        Real.negMulLog (extendWeights k x i + extendWeights k x (i + 1))\n    + Real.negMulLog (extendWeights k x 0 + extendWeights k x 0) - Real.negMulLog 2\n\n/-- Sections 8, 8.1 and 8.2 of the edition: for every even `n = 2 k` with `k ≥ 2` and all nonnegative\nweights `p 0, ..., p (k - 1)` with sum `1 / (2 n)`, the joint law of Section 8.1 is a joint\ndistribution of `(a, b, c, d)` whose law of `(a, b)` is the `n`-necklace, and its Ingleton value\nequals formula (22) at `x i = 2 n p i`. Since the Ingleton score is the infimum of Ingleton values\nover all such joint distributions, each value of (22) is an upper bound for that score. -/\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 2 ≤ k → ∀ p : Fin k → ℝ, (∀ j, 0 ≤ p j) →\n    ∑ j, p j = 1 / (2 * ((2 * k : ℕ) : ℝ)) →\n      IsExtensionOf (necklaceLaw (2 * k)) (familyLaw k p) ∧\n        ingletonValue (familyLaw k p) =\n          familyObjective k (fun j => 2 * ((2 * k : ℕ) : ℝ) * p j)\n",
+    "state": "preparing",
+    "target_digest": "6767a5027dd4c88193b5225a752fc84078c6fbdbb82a31283249505a10651e38"
+  },
+  "target_id": "proposition"
+}
